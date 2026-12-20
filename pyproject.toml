@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imap-mail-mcp"
+version = "0.1.0"
+description = "Read-only IMAP MCP server for Claude Desktop"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.3,<3",
+    "keyring>=25",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["imap_mail_server"]
+
+[tool.bandit]
+# testy používají mock a assert, ty se neskenují
+exclude_dirs = ["tests", ".venv"]
