@@ -20,3 +20,23 @@ py-modules = ["imap_mail_server"]
 [tool.bandit]
 # testy používají mock a assert, ty se neskenují
 exclude_dirs = ["tests", ".venv"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S", "UP"]
+ignore = [
+    "S110",  # prázdný except při odhlášení je záměrný (hlídá ho i bandit, # nosec B110)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]  # assert a falešná hesla v testech
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src"]
+warn_unused_ignores = true
+warn_redundant_casts = true

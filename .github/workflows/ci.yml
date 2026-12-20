@@ -36,3 +36,16 @@ jobs:
         run: bandit -c pyproject.toml -r src
       - name: pip-audit (známé zranitelnosti závislostí)
         run: pip-audit -r requirements.txt
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install ruff mypy -r requirements.txt
+      - name: ruff (styl a chyby)
+        run: ruff check src tests
+      - name: mypy (typy)
+        run: mypy
